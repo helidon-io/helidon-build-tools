@@ -123,14 +123,10 @@
         -->
         <version.lib.apache-commons>3.10</version.lib.apache-commons>
         <version.lib.archetype-common>3.3.0</version.lib.archetype-common>
-        <version.lib.asciidoctorj>2.5.11</version.lib.asciidoctorj>
         <version.lib.asm>9.5</version.lib.asm>
         <version.lib.checkstyle>10.12.6</version.lib.checkstyle>
         <version.lib.commons-io>2.16.1</version.lib.commons-io>
         <version.lib.commons-compress>1.27.1</version.lib.commons-compress>
-        <version.lib.diffutils>2.2</version.lib.diffutils>
-        <version.lib.doxia>1.11.1</version.lib.doxia>
-        <version.lib.freemarker>2.3.23</version.lib.freemarker>
         <version.lib.gson>2.8.9</version.lib.gson>
         <version.lib.guava>32.0.1-jre</version.lib.guava>
         <version.lib.hamcrest>1.3</version.lib.hamcrest>
@@ -165,9 +161,7 @@
         <version.lib.plexus-java>1.1.1</version.lib.plexus-java>
         <version.lib.plexus-utils>3.3.0</version.lib.plexus-utils>
         <version.lib.rhino>1.7.14</version.lib.rhino>
-        <version.lib.site-plugin>3.8.2</version.lib.site-plugin>
         <version.lib.slf4j>1.7.25</version.lib.slf4j>
-        <version.lib.snakeyaml>2.0</version.lib.snakeyaml>
         <version.lib.snappy>0.5</version.lib.snappy>
         <version.lib.spotbugs-annotations>3.1.12</version.lib.spotbugs-annotations>
         <version.lib.wagon-http>3.5.3</version.lib.wagon-http>
@@ -575,11 +569,6 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>org.yaml</groupId>
-                <artifactId>snakeyaml</artifactId>
-                <version>${version.lib.snakeyaml}</version>
-            </dependency>
-            <dependency>
                 <groupId>jakarta.xml.bind</groupId>
                 <artifactId>jakarta.xml.bind-api</artifactId>
                 <version>${version.lib.jaxb-api}</version>
@@ -685,43 +674,13 @@
                 <version>${version.lib.plexus-archiver}</version>
             </dependency>
             <dependency>
-                <groupId>org.asciidoctor</groupId>
-                <artifactId>asciidoctorj-api</artifactId>
-                <version>${version.lib.asciidoctorj}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.asciidoctor</groupId>
-                <artifactId>asciidoctorj</artifactId>
-                <version>${version.lib.asciidoctorj}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.freemarker</groupId>
-                <artifactId>freemarker</artifactId>
-                <version>${version.lib.freemarker}</version>
-            </dependency>
-            <dependency>
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-api</artifactId>
                 <version>${version.lib.slf4j}</version>
             </dependency>
             <dependency>
                 <groupId>org.slf4j</groupId>
-                <artifactId>jul-to-slf4j</artifactId>
-                <version>${version.lib.slf4j}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.slf4j</groupId>
-                <artifactId>slf4j-simple</artifactId>
-                <version>${version.lib.slf4j}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-jdk14</artifactId>
-                <version>${version.lib.slf4j}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.slf4j</groupId>
-                <artifactId>log4j-over-slf4j</artifactId>
                 <version>${version.lib.slf4j}</version>
             </dependency>
             <dependency>
@@ -775,17 +734,6 @@
                 <version>${version.lib.mockito}</version>
             </dependency>
             <dependency>
-                <groupId>com.github.wumpz</groupId>
-                <artifactId>diffutils</artifactId>
-                <version>${version.lib.diffutils}</version>
-                <exclusions>
-                    <exclusion>
-                    <groupId>org.eclipse.jgit</groupId>
-                    <artifactId>org.eclipse.jgit</artifactId>
-                    </exclusion>
-                </exclusions>
-            </dependency>
-            <dependency>
                 <groupId>com.github.spullara.mustache.java</groupId>
                 <artifactId>compiler</artifactId>
                 <version>${version.lib.mustache}</version>
@@ -809,16 +757,6 @@
                 <groupId>org.codehaus.plexus</groupId>
                 <artifactId>plexus-component-annotations</artifactId>
                 <version>${version.lib.plexus-component}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.maven.doxia</groupId>
-                <artifactId>doxia-site-renderer</artifactId>
-                <version>${version.lib.doxia}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-site-plugin</artifactId>
-                <version>${version.lib.site-plugin}</version>
             </dependency>
             <dependency>
                 <groupId>org.mozilla</groupId>

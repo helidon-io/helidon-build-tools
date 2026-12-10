@@ -8,12 +8,8 @@ etc/copyright-exclude.txt
 etc/copyright.txt
 etc/dependency-check-suppression.xml
 etc/images/
-_plantuml-config.txt
-superagent.js
-vuex-router-sync.js
 .png
 .jpg
-.ftl
 .txt
 .mustache
 .json
@@ -37,7 +33,6 @@ node/
 dist/
 common/common/src/test/resources/vfs/
 cli/common/src/test/resources/latest-files
-freemarker-implicit.ftl
 expected
 expected-config
 .helidon

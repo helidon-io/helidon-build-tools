@@ -39,7 +39,6 @@
         <module>helidon-cli-maven-plugin</module>
         <module>helidon-maven-plugin</module>
         <module>services-maven-plugin</module>
-        <module>sitegen-maven-plugin</module>
         <module>snakeyaml-codegen-maven-plugin</module>
         <module>stager-maven-plugin</module>
         <module>assembly-extension</module>
