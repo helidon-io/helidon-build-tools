@@ -22,7 +22,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 /**
@@ -185,102 +184,6 @@ public class Strings {
             str = str.replaceAll(replacements[i], replacements[i + 1]);
         }
         return str;
-    }
-
-    /**
-     * Count the symbols in the line that that match the predicate.
-     *
-     * @param predicate predicate for the symbols
-     * @param line      line
-     * @return count of symbols in the line that that match the predicate
-     */
-    public static int countWhile(Predicate<Character> predicate, String line) {
-        int result = 0;
-        for (char symbol : line.toCharArray()) {
-            if (predicate.test(symbol)) {
-                result++;
-            } else {
-                return result;
-            }
-        }
-        return result;
-    }
-
-    /**
-     * <p>Compares two strings and returns the portion where they differ.
-     * More precisely, return the remainder of the second String,
-     * starting from where it's different from the first. This means that
-     * the difference between "abc" and "ab" is the empty String and not "c". </p>
-     *
-     * <p>For example,
-     * <pre>
-     * Strings.difference(null, null) = null
-     * Strings.difference("", "") = ""
-     * Strings.difference("", "abc") = "abc"
-     * Strings.difference("abc", "") = ""
-     * Strings.difference("abc", "abc") = ""
-     * Strings.difference("abc", "ab") = ""
-     * Strings.difference("ab", "abxyz") = "xyz"
-     * Strings.difference("abcde", "abxyz") = "xyz"
-     * Strings.difference("abcde", "xyz") = "xyz"
-     * </pre>
-     *
-     * @param str1 the first string, may be {@code null}
-     * @param str2 the second string, may be {@code null}
-     * @return the portion of str2 where it differs from str1; returns the
-     *         empty String if they are equal
-     */
-    public static String difference(final String str1, final String str2) {
-        if (str1 == null) {
-            return str2;
-        }
-        if (str2 == null) {
-            return str1;
-        }
-        final int at = indexOfDifference(str1, str2);
-        if (at == -1) {
-            return "";
-        }
-        return str2.substring(at);
-    }
-
-    /**
-     * <p>Compares two CharSequences and returns the index at which the
-     * CharSequences begin to differ.</p>
-     *
-     * <p>For example,
-     * <pre>
-     * Strings.indexOfDifference(null, null) = -1
-     * Strings.indexOfDifference("", "") = -1
-     * Strings.indexOfDifference("", "abc") = 0
-     * Strings.indexOfDifference("abc", "") = 0
-     * Strings.indexOfDifference("abc", "abc") = -1
-     * Strings.indexOfDifference("ab", "abxyz") = 2
-     * Strings.indexOfDifference("abcde", "abxyz") = 2
-     * Strings.indexOfDifference("abcde", "xyz") = 0
-     * </pre>
-     *
-     * @param cs1 the first {@link CharSequence}, may be {@code null}
-     * @param cs2 the second {@link CharSequence}, may be {@code null}
-     * @return the index where cs1 and cs2 begin to differ; -1 if they are equal
-     */
-    public static int indexOfDifference(final CharSequence cs1, final CharSequence cs2) {
-        if (cs1 == cs2) {
-            return -1;
-        }
-        if (cs1 == null || cs2 == null) {
-            return 0;
-        }
-        int i;
-        for (i = 0; i < cs1.length() && i < cs2.length(); ++i) {
-            if (cs1.charAt(i) != cs2.charAt(i)) {
-                break;
-            }
-        }
-        if (i < cs2.length() || i < cs1.length()) {
-            return i;
-        }
-        return -1;
     }
 
     /**

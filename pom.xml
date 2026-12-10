@@ -127,7 +127,6 @@
         <version.lib.checkstyle>10.12.6</version.lib.checkstyle>
         <version.lib.commons-io>2.16.1</version.lib.commons-io>
         <version.lib.commons-compress>1.27.1</version.lib.commons-compress>
-        <version.lib.gson>2.8.9</version.lib.gson>
         <version.lib.guava>32.0.1-jre</version.lib.guava>
         <version.lib.hamcrest>1.3</version.lib.hamcrest>
         <version.lib.invoker>3.3.0</version.lib.invoker>
@@ -141,8 +140,6 @@
         <version.lib.junit>5.12.2</version.lib.junit>
         <version.lib.junit-platform>1.12.2</version.lib.junit-platform>
         <version.lib.junit4>4.13.1</version.lib.junit4>
-        <version.lib.lsp4j>0.16.0</version.lib.lsp4j>
-        <version.lib.lsp4mp>0.2.0</version.lib.lsp4mp>
         <version.lib.maven>3.8.8</version.lib.maven>
         <version.lib.maven-annotations>3.5</version.lib.maven-annotations>
         <version.lib.maven-archiver>3.6.1</version.lib.maven-archiver>
@@ -154,7 +151,6 @@
         <version.lib.maven-resolver>1.6.3</version.lib.maven-resolver>
         <version.lib.maven-settings>3.8.8</version.lib.maven-settings>
         <version.lib.mustache>0.9.6</version.lib.mustache>
-        <version.lib.mockito>3.10.0</version.lib.mockito>
         <version.lib.plexus-archiver>4.8.0</version.lib.plexus-archiver>
         <version.lib.plexus-build-api>0.0.7</version.lib.plexus-build-api>
         <version.lib.plexus-component>2.2.0</version.lib.plexus-component>
@@ -186,7 +182,6 @@
         <version.plugin.enforcer>3.4.0</version.plugin.enforcer>
         <version.plugin.failsafe>3.0.0-M5</version.plugin.failsafe>
         <version.plugin.findsecbugs>1.11.0</version.plugin.findsecbugs>
-        <version.plugin.frontend>1.11.3</version.plugin.frontend>
         <version.plugin.glassfish-copyright>2.3</version.plugin.glassfish-copyright>
         <version.plugin.gpg>1.6</version.plugin.gpg>
         <version.plugin.graalvm>0.9.23</version.plugin.graalvm>
@@ -215,7 +210,6 @@
         <module>linker</module>
         <module>licensing</module>
         <module>dev-loop</module>
-        <module>ide-support</module>
     </modules>
 
     <build>
@@ -477,11 +471,6 @@
                     <version>${version.plugin.jacoco}</version>
                 </plugin>
                 <plugin>
-                    <groupId>com.github.eirslett</groupId>
-                    <artifactId>frontend-maven-plugin</artifactId>
-                    <version>${version.plugin.frontend}</version>
-                </plugin>
-                <plugin>
                     <groupId>org.graalvm.buildtools</groupId>
                     <artifactId>native-maven-plugin</artifactId>
                     <version>${version.plugin.graalvm}</version>
@@ -724,16 +713,6 @@
                 <version>${version.lib.hamcrest}</version>
             </dependency>
             <dependency>
-                <groupId>org.mockito</groupId>
-                <artifactId>mockito-junit-jupiter</artifactId>
-                <version>${version.lib.mockito}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.mockito</groupId>
-                <artifactId>mockito-core</artifactId>
-                <version>${version.lib.mockito}</version>
-            </dependency>
-            <dependency>
                 <groupId>com.github.spullara.mustache.java</groupId>
                 <artifactId>compiler</artifactId>
                 <version>${version.lib.mustache}</version>
@@ -802,43 +781,7 @@
                 <version>${version.lib.snappy}</version>
             </dependency>
             <dependency>
-                <groupId>org.eclipse.lsp4j</groupId>
-                <artifactId>org.eclipse.lsp4j</artifactId>
-                <version>${version.lib.lsp4j}</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>com.google.errorprone</groupId>
-                        <artifactId>error_prone_annotations</artifactId>
-                    </exclusion>
-                    <exclusion>
-                        <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>animal-sniffer-annotations</artifactId>
-                    </exclusion>
-                </exclusions>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.lsp4j</groupId>
-                <artifactId>org.eclipse.lsp4j.jsonrpc</artifactId>
-                <version>${version.lib.lsp4j}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.lsp4mp</groupId>
-                <artifactId>org.eclipse.lsp4mp.ls</artifactId>
-                <version>${version.lib.lsp4mp}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.lsp4mp</groupId>
-                <artifactId>org.eclipse.lsp4mp.ls</artifactId>
-                <classifier>tests</classifier>
-                <version>${version.lib.lsp4mp}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.google.code.gson</groupId>
-                <artifactId>gson</artifactId>
-                <version>${version.lib.gson}</version>
-            </dependency>
-            <dependency>
-                <!-- force upgrade trans dep of lsp4j and maven-core -->
+                <!-- force upgrade trans dep of maven-core -->
                 <groupId>com.google.guava</groupId>
                 <artifactId>guava</artifactId>
                 <version>${version.lib.guava}</version>
