@@ -186,23 +186,6 @@ jobs:
               -DskipTests \
               -Pjavadoc,build-cache \
               package
-  vscode-ext:
-    needs: build
-    timeout-minutes: 15
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
-      - uses: ./.github/actions/common
-        with:
-          build-cache: read-write
-          run: |
-            mvn ${MVN_ARGS} \
-              -pl ide-support/vscode-extension \
-              -DskipTests \
-              -P vscode \
-              install
   cli:
     needs: build
     timeout-minutes: 15
@@ -264,7 +247,7 @@ jobs:
           pattern: "*test*"
   gate:
     runs-on: ubuntu-24.04
-    needs: [ copyright, checkstyle, shellcheck, spotbugs, javadoc, vscode-ext, cli-binaries, test-results ]
+    needs: [ copyright, checkstyle, shellcheck, spotbugs, javadoc, cli-binaries, test-results ]
     steps:
       - shell: bash
         run: |

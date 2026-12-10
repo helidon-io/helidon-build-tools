@@ -1300,21 +1300,6 @@ public final class FileUtils {
     }
 
     /**
-     * Read all lines of the text file at the given URI.
-     *
-     * @param fileUri file URI
-     * @return content of the file
-     */
-    public static List<String> readAllLines(URI fileUri) {
-        try {
-            Path path = pathOf(fileUri);
-            return Files.readAllLines(path);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-    }
-
-    /**
      * Read a file as a string.
      *
      * @param path path
