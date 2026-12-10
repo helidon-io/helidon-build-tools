@@ -156,7 +156,7 @@
         <version.lib.plexus-component>2.2.0</version.lib.plexus-component>
         <version.lib.plexus-java>1.1.1</version.lib.plexus-java>
         <version.lib.plexus-utils>3.3.0</version.lib.plexus-utils>
-        <version.lib.rhino>1.7.14</version.lib.rhino>
+        <version.lib.rhino>1.7.14.1</version.lib.rhino>
         <version.lib.slf4j>1.7.25</version.lib.slf4j>
         <version.lib.snappy>0.5</version.lib.snappy>
         <version.lib.spotbugs-annotations>3.1.12</version.lib.spotbugs-annotations>
