@@ -127,7 +127,7 @@
         <version.lib.checkstyle>10.12.6</version.lib.checkstyle>
         <version.lib.commons-io>2.16.1</version.lib.commons-io>
         <version.lib.commons-compress>1.27.1</version.lib.commons-compress>
-        <version.lib.guava>32.0.1-jre</version.lib.guava>
+        <version.lib.guava>33.7.2-jre</version.lib.guava>
         <version.lib.hamcrest>1.3</version.lib.hamcrest>
         <version.lib.invoker>3.3.0</version.lib.invoker>
         <version.lib.jackson>2.11.0</version.lib.jackson>
