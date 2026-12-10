@@ -121,7 +121,7 @@
 
         Changing these version requires approval for a new third party dependency!
         -->
-        <version.lib.apache-commons>3.10</version.lib.apache-commons>
+        <version.lib.apache-commons>3.18.0</version.lib.apache-commons>
         <version.lib.archetype-common>3.3.0</version.lib.archetype-common>
         <version.lib.asciidoctorj>2.5.11</version.lib.asciidoctorj>
         <version.lib.asm>9.5</version.lib.asm>
