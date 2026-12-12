@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, 2022 Oracle and/or its affiliates.
+ * Copyright (c) 2020, 2026 Oracle and/or its affiliates.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,6 +21,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import io.helidon.build.common.logging.Log;
 
@@ -51,6 +53,10 @@ public class Proxies {
             "https.proxyPort",
             "https.nonProxyHosts"
     );
+    // [scheme://]host[:port][/path], see https://curl.se/docs/manpage.html#-x
+    private static final Pattern PROXY_PATTERN = Pattern.compile(
+            "(?:(?<scheme>[a-z0-9+.-]+)://)?(?<host>\\[[^]]+]|[^\\[\\]:/?#@]+)(?::(?<port>\\d*))?(?:[/?#].*)?",
+            Pattern.CASE_INSENSITIVE);
     private static final AtomicReference<List<String>> PROXY_ARGS = new AtomicReference<>();
 
     /**
@@ -148,25 +154,37 @@ public class Proxies {
     private static void setProxy(String envVarName, Map<String, String> env, Properties properties) {
         final String value = envVar(envVarName, env);
         if (value != null) {
-            final String[] split = value.split(":");
-            String host = null;
-            String port = null;
-            if (split.length == 3) {
-                host = split[1];
-                port = split[2];
-                if (host.startsWith("//")) {
-                    host = host.substring(2);
-                }
-            } else if (split.length == 2) {
-                host = split[0];
-                port = split[1];
+            final String[] hostPort = parseProxy(value);
+            if (hostPort == null) {
+                Log.debug("Ignoring unsupported proxy value of \"%s\"", envVarName);
+                return;
             }
-            if (host != null && port != null) {
-                final String protocol = envVarName.startsWith(HTTPS_PREFIX) ? HTTPS_PROP_PREFIX : HTTP_PROP_PREFIX;
-                setProperty(protocol + PROXY_HOST_PROP_SUFFIX, host, properties);
-                setProperty(protocol + PROXY_PORT_PROP_SUFFIX, port, properties);
-            }
+            final String protocol = envVarName.startsWith(HTTPS_PREFIX) ? HTTPS_PROP_PREFIX : HTTP_PROP_PREFIX;
+            setProperty(protocol + PROXY_HOST_PROP_SUFFIX, hostPort[0], properties);
+            setProperty(protocol + PROXY_PORT_PROP_SUFFIX, hostPort[1], properties);
         }
+    }
+
+    // returns the host and port, or null if the value is not an HTTP proxy address
+    static String[] parseProxy(String value) {
+        final Matcher matcher = PROXY_PATTERN.matcher(value.trim());
+        // the proxy properties cannot carry credentials, leave such a proxy to another source (e.g. Maven settings)
+        if (value.indexOf('@') >= 0 || !matcher.matches()) {
+            return null;
+        }
+        final String scheme = matcher.group("scheme");
+        String port = "".equals(matcher.group("port")) ? null : matcher.group("port");
+        if (scheme == null && port == null) {
+            return null;
+        }
+        if (scheme != null && scheme.toLowerCase(Locale.ENGLISH).startsWith("socks")) {
+            return null;
+        }
+        if (port == null) {
+            // the default port of the proxy URL, not of the protocol being proxied
+            port = HTTPS_PROP_PREFIX.equalsIgnoreCase(scheme) ? "443" : "80";
+        }
+        return new String[] {matcher.group("host"), port};
     }
 
     private static void setProperty(String name, String value, Properties properties) {

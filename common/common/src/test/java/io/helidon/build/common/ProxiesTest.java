@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, 2024 Oracle and/or its affiliates.
+ * Copyright (c) 2020, 2026 Oracle and/or its affiliates.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -154,5 +154,82 @@ class ProxiesTest {
         assertThat(props.size(), is(2));
         assertThat(props.get("http.proxyHost"), is("acme.com"));
         assertThat(props.get("http.proxyPort"), is("8192"));
+    }
+
+    @Test
+    void testProxyTrailingSlash() {
+        Map<String, String> env = Map.of("http_proxy", "www.acme.com:80/");
+        Properties props = new Properties();
+        Proxies.setProxyPropertiesFrom(env, props);
+        assertThat(props.get("http.proxyHost"), is("www.acme.com"));
+        assertThat(props.get("http.proxyPort"), is("80"));
+    }
+
+    @Test
+    void testProxyUrlTrailingSlash() {
+        Map<String, String> env = Map.of("http_proxy", "http://www.acme.com:80/");
+        Properties props = new Properties();
+        Proxies.setProxyPropertiesFrom(env, props);
+        assertThat(props.get("http.proxyHost"), is("www.acme.com"));
+        assertThat(props.get("http.proxyPort"), is("80"));
+    }
+
+    @Test
+    void testProxyUrlWithoutPort() {
+        Map<String, String> env = Map.of("http_proxy", "http://www.acme.com/");
+        Properties props = new Properties();
+        Proxies.setProxyPropertiesFrom(env, props);
+        assertThat(props.get("http.proxyHost"), is("www.acme.com"));
+        assertThat(props.get("http.proxyPort"), is("80"));
+    }
+
+    @Test
+    void testHttpsProxyHttpUrlWithoutPort() {
+        Map<String, String> env = Map.of("https_proxy", "http://www.acme.com");
+        Properties props = new Properties();
+        Proxies.setProxyPropertiesFrom(env, props);
+        assertThat(props.get("https.proxyHost"), is("www.acme.com"));
+        assertThat(props.get("https.proxyPort"), is("80"));
+    }
+
+    @Test
+    void testProxyWithUserInfoIgnored() {
+        Map<String, String> env = Map.of("http_proxy", "user:secret@www.acme.com:80");
+        Properties props = new Properties();
+        Proxies.setProxyPropertiesFrom(env, props);
+        assertThat(props.isEmpty(), is(true));
+    }
+
+    @Test
+    void testProxyUrlWithUserInfoIgnored() {
+        Map<String, String> env = Map.of("http_proxy", "http://user:#secret@www.acme.com:80");
+        Properties props = new Properties();
+        Proxies.setProxyPropertiesFrom(env, props);
+        assertThat(props.isEmpty(), is(true));
+    }
+
+    @Test
+    void testProxyUrlIpv6() {
+        Map<String, String> env = Map.of("http_proxy", "http://[::1]:3128/");
+        Properties props = new Properties();
+        Proxies.setProxyPropertiesFrom(env, props);
+        assertThat(props.get("http.proxyHost"), is("[::1]"));
+        assertThat(props.get("http.proxyPort"), is("3128"));
+    }
+
+    @Test
+    void testSocksProxyIgnored() {
+        Map<String, String> env = Map.of("http_proxy", "socks5://www.acme.com:1080");
+        Properties props = new Properties();
+        Proxies.setProxyPropertiesFrom(env, props);
+        assertThat(props.isEmpty(), is(true));
+    }
+
+    @Test
+    void testInvalidProxyPortIgnored() {
+        Map<String, String> env = Map.of("http_proxy", "www.acme.com:80abc");
+        Properties props = new Properties();
+        Proxies.setProxyPropertiesFrom(env, props);
+        assertThat(props.isEmpty(), is(true));
     }
 }
